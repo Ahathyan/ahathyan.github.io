@@ -54,15 +54,16 @@ const SYSTEMS = {
     action: 'Build a website',
     counters: ['Timeouts', 'Websites finished'],
     parts: {
-      browser: { name: 'Browser', at: [11, 50], small: [26, 10] },
-      api: { name: 'API', note: 'Laravel', at: [38, 50], small: [26, 40] },
-      queue: { name: 'Queue', note: 'AWS SQS', at: [62, 15], small: [74, 28], needs: 'fix' },
-      worker: { name: 'Worker', at: [88, 15], small: [74, 58], needs: 'fix' },
-      claude: { name: 'Claude API', at: [88, 85], small: [74, 90] },
-      status: { name: 'Job status', at: [38, 87], small: [26, 74], needs: 'fix' },
+      browser: { name: 'Browser', at: [11, 50], small: [26, 9] },
+      api: { name: 'API', note: 'Laravel', at: [36, 15], small: [74, 9] },
+      queue: { name: 'Queue', note: 'AWS SQS', at: [62, 15], small: [74, 36], needs: 'fix' },
+      worker: { name: 'Worker', at: [88, 15], small: [74, 63], needs: 'fix' },
+      claude: { name: 'Claude API', at: [88, 85], small: [26, 90] },
+      status: { name: 'Job status', at: [62, 85], small: [26, 63], needs: 'fix' },
+      live: { name: 'Realtime', note: 'Flexi Realtime', at: [36, 85], small: [26, 36], needs: 'fix' },
     },
     links: (fixed) => fixed
-      ? [['browser', 'api'], ['api', 'queue'], ['queue', 'worker'], ['worker', 'claude'], ['worker', 'status'], ['status', 'api']]
+      ? [['browser', 'api'], ['api', 'queue'], ['queue', 'worker'], ['worker', 'claude'], ['worker', 'status'], ['status', 'live'], ['live', 'browser']]
       : [['browser', 'api'], ['api', 'claude']],
     begin(s, fixed) { s.say(fixed ? 'The request only has to put the job on the queue.' : 'The request stays open for as long as the work takes.'); },
     async act(s, fixed) {
@@ -94,11 +95,12 @@ const SYSTEMS = {
       s.mark('worker', '', '', 0);
       await s.send('worker', 'status', 'good');
       s.mark('status', 'good', 'Done');
-      await s.send('status', 'api', 'good');
-      await s.send('api', 'browser', 'good');
+      await s.send('status', 'live', 'good');
+      s.mark('live', 'good', 'Pushing');
+      await s.send('live', 'browser', 'good');
       s.count(1);
       s.mark('browser', 'good', 'Site ready', 0);
-      s.say('Finished. It took just as long, and nothing timed out.');
+      s.say('Finished. Flexi Realtime told the page, and nothing timed out.');
     },
   },
 

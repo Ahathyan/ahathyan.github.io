@@ -154,6 +154,7 @@ test('AI jobs model: times out in the request, finishes on the queue', async ({ 
   const { panel, total } = await system(page, 'AI jobs');
   await expect(total(1)).toHaveText('1', { timeout: 40_000 });
   await expect(total(0)).toHaveText('0');
+  await expect(panel.getByRole('status')).toContainText('Flexi Realtime told the page');
   await panel.getByRole('button', { name: 'In the request' }).click();
   await panel.getByRole('button', { name: 'Build a website' }).click();
   await expect(total(0)).toHaveText('1', { timeout: 40_000 });

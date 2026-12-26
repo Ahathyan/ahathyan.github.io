@@ -112,8 +112,8 @@
    <h3>Answer first, work later</h3>
    <dl>
     <div><dt>Problem</dt><dd>Writing a whole website takes longer than an HTTP request should stay open.</dd></div>
-    <div><dt>Decision</dt><dd>Put the job on SQS, reply straight away, and let a worker call Claude.</dd></div>
-    <div><dt>What it costs</dt><dd>The answer no longer comes back in the response, so every job needs a status to follow.</dd></div>
+    <div><dt>Decision</dt><dd>Put the job on SQS, reply straight away, and let a worker call Claude. Flexi Realtime tells the page when it is done.</dd></div>
+    <div><dt>What it costs</dt><dd>The answer no longer comes back in the response, so every job needs a tracked status and a live connection to report it.</dd></div>
    </dl>
   </div>
  </article>
