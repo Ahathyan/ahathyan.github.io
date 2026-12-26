@@ -167,3 +167,14 @@ test('realtime model: sockets connect once, polling keeps asking', async ({ page
   await panel.getByRole('button', { name: 'Polling' }).click();
   await expect.poll(async () => +(await total(0).textContent()), { timeout: 30_000 }).toBeGreaterThan(6);
 });
+
+test('résumé downloads from the opening screen and from contact', async ({ page }) => {
+  await expect(page.locator('#name')).toHaveCSS('opacity', '1', { timeout: 40_000 });
+  for (const place of ['.foot', '.addr']) {
+    const link = page.locator(place).getByRole('link', { name: 'Download résumé' });
+    if (place === '.addr') await link.scrollIntoViewIfNeeded();
+    const [file] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    expect(file.suggestedFilename()).toBe('Ahathyan-Thiruchelvam-Resume.pdf');
+    expect(await file.failure()).toBeNull();
+  }
+});

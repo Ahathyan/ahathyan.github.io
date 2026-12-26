@@ -42,6 +42,7 @@ Before hosting, set `VITE_SITE_URL` in `.env` to the live address, with no slash
 | What | File |
 |---|---|
 | Text, links, experience, skills | `index.html` |
+| Résumé | Replace `public/Ahathyan-Thiruchelvam-Resume.pdf`, keeping the name |
 | Colours, fonts, layout | `src/style.css` (colours are at the top) |
 | Career stars | `NODES` in `src/main.js` |
 | Camera stops | `stops` in `src/main.js` |
