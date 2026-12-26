@@ -68,7 +68,7 @@ main{position:relative;z-index:1}
 #systems{background:var(--oxide)}
 .lead{max-width:23em;margin-top:clamp(20px,2.4vw,34px);font-size:clamp(20px,2vw,28px);line-height:1.35;font-weight:500;text-wrap:balance}
 .tabs{display:flex;gap:clamp(18px,3.4vw,52px);margin-top:clamp(40px,5vw,72px);border-bottom:1px solid #ffffff59}
-.tabs button{min-height:56px;padding:0 0 10px;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;background:none;color:#fff;font:800 clamp(18px,2.3vw,32px)/1.1 "Archivo Variable",sans-serif;font-stretch:108%;white-space:nowrap;cursor:pointer}
+.tabs button{min-height:56px;padding:0 0 10px;border:0;border-bottom:4px solid transparent;margin-bottom:-1px;background:none;color:#fff;font-family:inherit;font-size:clamp(18px,2.3vw,32px);font-weight:800;font-stretch:108%;white-space:nowrap;cursor:pointer}
 .tabs button:hover{border-color:#ffffff8c}.tabs button[aria-selected=true]{border-color:var(--gold)}
 .system{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:28px clamp(32px,5vw,80px);padding-top:32px}.system[hidden]{display:none}
 .controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
