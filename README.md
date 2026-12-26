@@ -29,7 +29,8 @@ for visitors who ask for reduced motion. Add `?fx=on` or `?fx=off` to the addres
 
     npm run build
 
-Upload the `dist` folder to any static host. `npm run preview` tests that build locally.
+The live site is https://ahathyan.github.io. Every push to `main` builds and publishes it by itself.
+To host it elsewhere, upload the `dist` folder to any static host. `npm run preview` tests that build locally.
 
 ## Link previews
 
