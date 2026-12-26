@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Ahathyan Thiruchelvam</title>
+<meta name="description" content="Ahathyan Thiruchelvam, full stack engineer in Chennai. Laravel, Node.js, React, AWS and AI products, shown in an interactive 3D portfolio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- link previews: set VITE_SITE_URL in .env to the live address -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahathyan Thiruchelvam, full stack engineer">
+<meta property="og:description" content="Laravel, Node.js, React, AWS and AI products, shown in an interactive 3D portfolio.">
+<meta property="og:image" content="%VITE_SITE_URL%/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Ahathyan in front of a glowing blue globe">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas><div id="shade"></div><div id="low"></div><div id="veil"></div>
+<header id="bar"><a class="brand" href="#home">AHATHYAN.</a>
+ <nav id="menu" aria-label="Main"><a href="#builder">Builder</a><a href="#realtime">Realtime</a><a href="#speed">Speed</a><a href="#integrations">Tools</a><a href="#payments">Payments</a><a href="#courses">Courses</a><a href="#arcade">Arcade</a><a href="#systems">Systems</a><a href="#about">About</a></nav>
+ <a class="talk" href="#contact">Let's talk</a>
+ <button id="burger" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<div id="count" aria-hidden="true">000</div>
+<button id="cord" aria-pressed="false" aria-label="Pull the lamp cord to switch between night and day"><i></i><span>Pull</span></button>
+<div id="tags"></div><div id="nodes"></div>
+
+<main>
+<section class="stop" id="home"><div>
+ <h1><span id="name">AHATHYAN</span><small>Full stack engineer in Chennai</small></h1>
+ <div class="foot"><p>Nearly four years building production web apps with Laravel, Node.js, React and AWS.</p><a class="btn" href="#room">Start the flight</a></div>
+</div></section>
+
+<section class="stop" id="path"><div>
+ <h2>My path</h2>
+ <div class="say"><div><p>From computer science in Chennai to platforms used by more than 100,000 people.</p></div><a class="btn ghost" href="#room">Skip to the room</a></div>
+</div></section>
+
+<section class="stop" id="dive"><div>
+ <h2>Chennai</h2>
+ <div class="say"><div><p>Keep scrolling. My desk is behind the lit window.</p></div><a class="btn ghost" href="#room">Skip to the room</a></div>
+</div></section>
+
+<section class="stop" id="room"><div>
+ <h2>My desk</h2>
+ <div class="say"><div><p>Each object opens a project. Most of them run inside FlexiFunnels.</p></div><a class="btn ghost" href="#builder">First project</a></div>
+</div></section>
+
+<section class="stop" id="builder"><div>
+ <h2>AI builder</h2>
+ <div class="say"><div><p><b>Flexi AI Site Builder writes whole websites with the Anthropic Claude API.</b> Long jobs kept hitting HTTP timeouts, so I moved them to AWS SQS workers with job-status tracking.</p><p>The robot is next: a marketing agent that drafts campaigns from our own analytics.</p></div><a class="btn ghost" href="#realtime">Next: Realtime</a></div>
+</div></section>
+
+<section class="stop" id="realtime"><div>
+ <h2>Realtime</h2>
+ <div class="say"><div><p><b>Flexi Realtime cut status polling by about 92%.</b> I designed it as a multi-tenant WebSocket platform on Node.js, TypeScript, Redis and Prisma, for live chat, presence, notifications and AI job updates.</p></div><a class="btn ghost" href="#speed">Next: Speed</a></div>
+</div></section>
+
+<section class="stop" id="speed"><div>
+ <h2>Speed</h2>
+ <div class="say"><div><p><b>Average API response went from about 800 ms to 300 ms.</b> Index tuning, N+1 query removal, Redis caching, Nginx configuration and lighter serialisation, on live Laravel APIs.</p><p>Moving AngularJS screens to React and Inertia made pages load about 30% faster.</p></div><a class="btn ghost" href="#integrations">Next: 27 tools</a></div>
+</div></section>
+
+<section class="stop" id="integrations"><div>
+ <h2>27 tools</h2>
+ <div class="say"><div><p><b>One cable for every marketing tool I connected.</b> Mailchimp, AWeber, Sendlane, Encharge, iContact and more share one internal contract for sign-in, leads and sales events.</p></div><a class="btn ghost" href="#payments">Next: Payments</a></div>
+</div></section>
+
+<section class="stop" id="payments"><div>
+ <h2>Payments</h2>
+ <div class="say"><div><p><b>A retry is not a second order.</b> I own the Razorpay and Stripe checkouts. Webhooks are built around idempotency keys, so repeats are not processed twice.</p></div><a class="btn ghost" href="#courses">Next: Courses</a></div>
+</div></section>
+
+<section class="stop" id="courses"><div>
+ <h2>Courses</h2>
+ <div class="say"><div><p><b>FlexiMembership is a course platform in Laravel and React.</b> Drip scheduling, access control, member dashboards and progress tracking.</p><p>The trophy is Best Employee of the Year, 2024.</p></div><a class="btn ghost" href="#arcade">Next: Arcade</a></div>
+</div></section>
+
+<section class="stop" id="arcade"><div>
+ <h2>Arcade</h2>
+ <div class="say"><div><p><b>Before SaaS I built for VR arcades at Mad Hatters Studio.</b> Three.js showcases, live leaderboards and a Unity app that tracked headsets across locations.</p><p id="score" role="status">Six balls. Swing as the ball reaches the bat.</p></div><button class="btn" id="play">Play one over</button></div>
+</div></section>
+</main>
+
+<section class="band" id="about">
+ <h2>About me</h2>
+ <p id="statement">I'm a full stack engineer in Chennai. For nearly four years I have built production web apps with Laravel, Node.js, React and AWS, on platforms used by more than 100,000 people. I work on the parts that hurt under load: the slow query, the job that times out, the webhook that arrives twice.</p>
+ <dl class="facts">
+  <div><dt>less status polling after Flexi Realtime</dt><dd>92%</dd></div>
+  <div><dt>average API response, down from 800&nbsp;ms</dt><dd>300 ms</dd></div>
+  <div><dt>marketing tools behind one contract</dt><dd>27</dd></div>
+ </dl>
+</section>
+
+<section class="band" id="systems">
+ <h2>Under load</h2>
+ <p class="lead">Three systems from my work, as small working models. Switch the fix off and watch what breaks.</p>
+ <article class="system" id="system-realtime" data-system="realtime" data-tab="Realtime">
+  <div class="notes">
+   <h3>Stop asking, start telling</h3>
+   <dl>
+    <div><dt>Problem</dt><dd>Every open page kept asking the server whether anything had changed.</dd></div>
+    <div><dt>Decision</dt><dd>Keep one WebSocket open per page and send only when something happens.</dd></div>
+    <div><dt>What it costs</dt><dd>Open connections have to be tracked, so presence and reconnecting become part of the job.</dd></div>
+   </dl>
+  </div>
+ </article>
+ <article class="system" id="system-jobs" data-system="jobs" data-tab="AI jobs">
+  <div class="notes">
+   <h3>Answer first, work later</h3>
+   <dl>
+    <div><dt>Problem</dt><dd>Writing a whole website takes longer than an HTTP request should stay open.</dd></div>
+    <div><dt>Decision</dt><dd>Put the job on SQS, reply straight away, and let a worker call Claude.</dd></div>
+    <div><dt>What it costs</dt><dd>The answer no longer comes back in the response, so every job needs a status to follow.</dd></div>
+   </dl>
+  </div>
+ </article>
+ <article class="system" id="system-payments" data-system="payments" data-tab="Payments">
+  <div class="notes">
+   <h3>A retry is not a second order</h3>
+   <dl>
+    <div><dt>Problem</dt><dd>Payment gateways can send the same webhook more than once.</dd></div>
+    <div><dt>Decision</dt><dd>Check the idempotency key before doing any work. If it has been seen, stop.</dd></div>
+    <div><dt>What it costs</dt><dd>Every event needs a lookup, and the keys have to be stored.</dd></div>
+   </dl>
+  </div>
+ </article>
+ <p class="fine">Simplified models that run in your browser. The counts are from the model, not from production.</p>
+</section>
+
+<section class="band" id="experience">
+ <h2>Experience</h2>
+ <div class="jobs">
+  <article class="job blue">
+   <p class="year">2024</p>
+   <div class="role"><h3>Full stack developer</h3><p>Misfits Change Makers (FlexiFunnels), Chennai<br>February 2024 to present</p></div>
+   <ul>
+   <li><b>Frontend modernisation</b>Sole owner of the move from a legacy AngularJS and PHP interface to modular React and Inertia.js over the existing Laravel backend.</li>
+   <li><b>Flexi Realtime</b>Live chat, presence, notifications and AI job updates on Node.js, TypeScript, Redis and Prisma.</li>
+   <li><b>FlexiPrice</b>A pricing and plan-management microservice in React and TypeScript with a Laravel API.</li>
+   <li><b>Cloud and monitoring</b>Docker deployments on ECS and EC2, Lambda functions and SQS jobs, watched through CloudWatch metrics, log streams and structured logs.</li>
+  </ul>
+  </article>
+  <article class="job pale">
+   <p class="year">2023</p>
+   <div class="role"><h3>Software developer</h3><p>Mad Hatters Studio (Virtilens), Chennai<br>January 2023 to February 2024</p></div>
+   <ul>
+   <li><b>Game and company websites</b>Sites for V20 Cricket, Jurassic Plank and the wider VR portfolio, in React and WordPress.</li>
+   <li><b>Scores and leaderboards</b>MongoDB models for game sessions, plus services that rank results for in-venue displays.</li>
+   <li><b>Arcade operations app</b>An internal Unity tool in C# on Firebase Realtime Database, showing session activity and headset inventory.</li>
+  </ul>
+  </article>
+  <article class="job gold">
+   <p class="year">2018</p>
+   <div class="role"><h3>B.E. Computer Science and Engineering</h3><p>Anand Institute of Higher Technology, Chennai<br>2018 to 2022</p></div>
+   <p class="lone">Computer science first. VR arcades and SaaS came after.</p>
+  </article>
+ </div>
+</section>
+
+<section class="band" id="skills">
+ <h2>What I work with</h2>
+ <dl class="kit">
+  <div><dt>Backend</dt><dd>Laravel, Node.js, REST APIs, microservices, WebSockets, multi-tenant architecture, queues, webhooks and idempotency</dd></div>
+  <div><dt>Frontend</dt><dd>React, Inertia.js, Tailwind CSS, Three.js, HTML5, CSS3</dd></div>
+  <div><dt>AI</dt><dd>Anthropic Claude API, OpenAI API, LLM tool calling, prompt engineering</dd></div>
+  <div><dt>Data</dt><dd>MySQL, MongoDB, Firebase Realtime Database, Redis, Prisma, schema design, indexing, query optimisation</dd></div>
+  <div><dt>Cloud</dt><dd>AWS (EC2, ECS, Lambda, SQS, CloudWatch), Docker, Nginx, Linux, CI/CD, Git and GitHub</dd></div>
+  <div><dt>Languages</dt><dd>PHP, JavaScript (ES6+), TypeScript, C#</dd></div>
+  <div><dt>Practice</dt><dd>PHPUnit, Jest, data structures and algorithms, OOP, SOLID, design patterns, low-level design</dd></div>
+  <div><dt>Also</dt><dd>WordPress, Unity</dd></div>
+ </dl>
+</section>
+
+<section class="band" id="contact">
+ <h2>Stay close</h2>
+ <div class="line">
+  <a class="hang mail" href="mailto:ahathiahathyan@gmail.com"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11h38v26H5zM5 12l19 15 19-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><b>Email</b><span>Have something to build? Write to me.</span></a>
+  <a class="hang li" href="https://linkedin.com/in/ahathyan"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="8" fill="currentColor"/><path d="M8 42c0-10 7-15 16-15s16 5 16 15z" fill="currentColor"/></svg><b>LinkedIn</b><span>The work, and where it happened.</span></a>
+  <a class="hang gh" href="https://github.com/ahathyan"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 13 6 24l11 11M31 13l11 11-11 11M27 8l-6 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>GitHub</b><span>The code you can open and read.</span></a>
+ </div>
+ <p class="addr"><span>ahathiahathyan@gmail.com</span><button class="btn" id="copy">Copy email</button></p>
+</section>
+<footer><span>Ahathyan Thiruchelvam, Chennai, India</span><a href="#home">Back to orbit</a></footer>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

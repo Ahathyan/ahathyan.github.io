@@ -1,0 +1,22 @@
+{
+  "name": "ahathyan-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build --base=./",
+    "preview": "vite preview --open",
+    "test": "playwright test",
+    "test:watch": "playwright test --headed --project=desktop",
+    "test:report": "playwright show-report"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "6.0.0",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}
