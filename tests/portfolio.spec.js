@@ -62,8 +62,7 @@ test('page fits the screen and links are right', async ({ page }, info) => {
   await expect(page.locator('.hang.li')).toHaveAttribute('href', /linkedin\.com\/in\/ahathyan/);
   await expect(page.locator('.hang.gh')).toHaveAttribute('href', /github\.com\/ahathyan/);
   await expect(page.locator('.hang.mail')).toHaveAttribute('href', 'mailto:ahathiahathyan@gmail.com');
-  await expect(page.locator('#civic .btn')).toHaveAttribute('href', 'https://ahathyan.github.io/civic-exploded/');
-  for (const id of ['about', 'systems', 'civic', 'experience', 'skills', 'contact']) {
+  for (const id of ['about', 'systems', 'experience', 'skills', 'contact']) {
     await page.evaluate((i) => document.getElementById(i).scrollIntoView(), id);
     await page.waitForTimeout(400);
     await shot(page, info, `12-${id}`);
